@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ты нашёл это</title>
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --text: #c0c0d0;
+            --accent: #ff4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Courier New', monospace;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            cursor: default;
+            user-select: none;
+        }
+
+        .container {
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .eye {
+            font-size: 6rem;
+            animation: blink 4s infinite;
+            display: inline-block;
+        }
+
+        @keyframes blink {
+
+            0%,
+            90%,
+            96%,
+            100% {
+                transform: scaleY(1);
+            }
+
+            93% {
+                transform: scaleY(0.1);
+            }
+        }
+
+        .title {
+            font-size: 2.5rem;
+            margin: 1.5rem 0 1rem;
+            font-weight: bold;
+            letter-spacing: 0.05em;
+            animation: glitch-text 3s infinite;
+        }
+
+        @keyframes glitch-text {
+
+            0%,
+            100% {
+                transform: none;
+                opacity: 1;
+            }
+
+            5% {
+                transform: skew(2deg, 1deg);
+            }
+
+            10% {
+                transform: none;
+            }
+
+            92% {
+                transform: none;
+                opacity: 1;
+            }
+
+            94% {
+                transform: translate(-3px, 0);
+                opacity: 0.8;
+            }
+
+            96% {
+                transform: translate(3px, 0);
+                opacity: 0.9;
+            }
+
+            98% {
+                transform: none;
+                opacity: 1;
+            }
+        }
+
+        .message {
+            font-size: 1.2rem;
+            line-height: 2;
+            max-width: 600px;
+            margin: 0 auto;
+            color: #8888aa;
+        }
+
+        .highlight {
+            color: #ff6b6b;
+            font-weight: bold;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 20px;
+            background: var(--accent);
+            animation: cursor-blink 1s infinite;
+            vertical-align: middle;
+            margin-left: 2px;
+        }
+
+        @keyframes cursor-blink {
+
+            0%,
+            50% {
+                opacity: 1;
+            }
+
+            51%,
+            100% {
+                opacity: 0;
+            }
+        }
+
+        .secret-line {
+            margin-top: 3rem;
+            font-size: 0.9rem;
+            color: #444466;
+            transition: color 0.3s;
+        }
+
+        .secret-line:hover {
+            color: #ff6b6b;
+        }
+
+        /* Hidden canvas for glitch particles */
+        #glitch-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.4;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="glitch-canvas"></canvas>
+
+    <div class="container">
+        <div class="eye">👁️</div>
+        <div class="title">ДОСТУП РАЗРЕШЁН</div>
+        <div class="message">
+            Я знал, что ты заглянешь сюда.<br>
+            Ты ведь <span class="highlight">разработчик</span>, а не именинник.<br><br>
+            Ты проверяешь каждый пиксель,<br>
+            каждую строчку кода,<br>
+            каждый переход.<br><br>
+            И ты нашёл то, что не должен был увидеть.<br>
+            <span class="highlight">Респект.</span><span class="cursor"></span>
+        </div>
+        <div class="secret-line" onclick="easterEgg()">
+            [ нажми, если хочешь ещё ]
+        </div>
+    </div>
+
+    <script>
+        // Glitch canvas
+        const canvas = document.getElementById('glitch-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let clicks = 0;
+
+        function drawGlitch() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = 0; i < 5; i++) {
+                const x = Math.random() * canvas.width;
+                const y = Math.random() * canvas.height;
+                const w = Math.random() * canvas.width * 0.3 + 50;
+                const h = Math.random() * 4 + 1;
+
+                ctx.fillStyle = `rgba(${Math.random() > 0.5 ? '255,100,100' : '100,100,255'}, ${Math.random() * 0.3})`;
+                ctx.fillRect(x, y, w, h);
+            }
+        }
+
+        setInterval(drawGlitch, 200);
+
+        function easterEgg() {
+            clicks++;
+            const el = document.querySelector('.secret-line');
+
+            if (clicks === 1) {
+                el.textContent = '[ серьёзно, ты продолжаешь? ]';
+            } else if (clicks === 3) {
+                el.textContent = '[ окей, ты настойчив ]';
+                document.querySelector('.eye').textContent = '👀';
+            } else if (clicks === 5) {
+                el.textContent = '[ последнее предупреждение ]';
+                document.querySelector('.title').textContent = 'ХВАТИТ НАЖИМАТЬ';
+            } else if (clicks === 7) {
+                el.textContent = '🎂 ТОРТА НЕТ, ТОЛЬКО БАГИ 🐛';
+                document.querySelector('.eye').textContent = '🍰';
+                document.body.style.background = '#1a0a1a';
+                for (let i = 0; i < 20; i++) {
+                    setTimeout(() => {
+                        const confetti = document.createElement('div');
+                        confetti.textContent = ['🐛', '💻', '☕', '🔥', '⚡', '🖥️', '🪲'][Math.floor(Math.random() * 7)];
+                        confetti.style.cssText = `
+                            position: fixed;
+                            left: ${Math.random() * 100}%;
+                            top: -50px;
+                            font-size: ${Math.random() * 2 + 1}rem;
+                            animation: fall ${Math.random() * 3 + 2}s linear forwards;
+                            z-index: 999;
+                            pointer-events: none;
+                        `;
+                        document.body.appendChild(confetti);
+                        setTimeout(() => confetti.remove(), 5000);
+                    }, i * 100);
+                }
+                document.querySelector('.message').innerHTML = `
+                    Ладно, ты победил.<br>
+                    <span class="highlight">Ты настоящий хакер.</span><br><br>
+                    Иди уже проверять следующий баг.<br>
+                    <span style="font-size:0.8rem;color:#555;">(или оставайся, кофе готов ☕)</span>
+                `;
+            } else if (clicks >= 10) {
+                el.textContent = '🤷 всё, я сдаюсь';
+            }
+        }
+
+        // Add fall animation dynamically
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fall {
+                to {
+                    transform: translateY(110vh) rotate(${Math.random() * 720}deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        console.log('%cТы действительно проверяешь консоль? %cУважаю.',
+            'color:#ff6b6b;font-size:20px;', 'color:#aaa;');
+        console.log('%cНикакой магии, только HTML, CSS и JS. %cЧистый код.',
+            'color:#888;', '');
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Яна</title>
+
+    <style>
+        :root {
+            --bg1: #120b14;
+            --bg2: #2b1220;
+            --pink: #ff9fc8;
+            --gold: #ffd6a5;
+            --glow: rgba(255, 150, 210, .7);
+            --text: #fff1f7;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            overflow: hidden;
+            height: 100vh;
+            background:
+                radial-gradient(circle at top, #4b2035, transparent 40%),
+                linear-gradient(135deg, var(--bg1), var(--bg2));
+            font-family: "Segoe UI", sans-serif;
+            color: var(--text);
+        }
+
+        #particles {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: rgba(255, 190, 220, .55);
+            animation: float linear infinite;
+        }
+
+        @keyframes float {
+            from {
+                transform: translateY(110vh) scale(.5);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 1;
+            }
+
+            to {
+                transform: translateY(-20vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        #scene {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        svg {
+        position:absolute;
+        inset:0;
+        width:100%;
+        height:100%;
+        overflow:visible;
+        }
+
+        path {
+            fill: none;
+            stroke: rgba(255, 180, 210, .25);
+            stroke-width: 3;
+        }
+
+        .glowLine {
+            stroke: #ffd6ec;
+            stroke-width: 5;
+            filter: drop-shadow(0 0 12px var(--glow));
+            stroke-dasharray: 20 1000;
+            animation: travel 1.2s ease forwards;
+        }
+
+        @keyframes travel {
+            from {
+                stroke-dashoffset: 1000;
+            }
+
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        .block {
+            position: absolute;
+            transform: translate(-50%, -50%) scale(.8);
+            opacity: 0;
+            padding: 14px 22px;
+            border-radius: 30px;
+            background:
+                linear-gradient(145deg,
+                    rgba(255, 255, 255, .14),
+                    rgba(255, 150, 200, .08));
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 210, 230, .25);
+            box-shadow: 0 0 30px rgba(255, 130, 190, .15);
+            transition: all .9s ease;
+            text-align: center;
+            max-width: 260px;
+        }
+
+        path {
+  fill:none;
+  stroke:rgba(255,180,210,.35);
+  stroke-width:3;
+
+  stroke-dasharray:1000;
+  stroke-dashoffset:1000;
+
+  opacity:0;
+}
+
+
+path.draw {
+  opacity:1;
+  animation:
+    drawLine 1.5s ease forwards;
+}
+
+
+@keyframes drawLine {
+
+  from {
+    stroke-dashoffset:1000;
+  }
+
+  to {
+    stroke-dashoffset:0;
+  }
+
+}
+
+        .block.show {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .poem {
+            max-width: 500px;
+            font-size: clamp(16px, 2vw, 23px);
+            line-height: 1.8;
+            padding: 35px;
+            border-radius: 40px;
+        }
+
+        #controls {
+            position: fixed;
+            bottom: 35px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+        }
+
+        button {
+            border: none;
+            border-radius: 40px;
+            padding: 15px 35px;
+            cursor: pointer;
+            color: white;
+            background: rgba(255, 130, 190, .25);
+            border: 1px solid rgba(255, 220, 240, .3);
+            backdrop-filter: blur(8px);
+            font-size: 18px;
+            transition: .3s;
+        }
+
+        button:hover {
+            box-shadow: 0 0 25px var(--glow);
+        }
+
+        #final {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(35px, 7vw, 80px);
+            text-align: center;
+            opacity: 0;
+            pointer-events: none;
+            text-shadow:
+                0 0 20px #ff9dcc,
+                0 0 60px #ff5fa5;
+            transition: opacity 3s ease;
+        }
+
+        #final.visible {
+            opacity: 1;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="particles"></div>
+
+    <div id="scene">
+        <svg id="lines"></svg>
+    </div>
+
+    <div id="controls">
+        <button id="next">Дальше</button>
+        <button id="arrow" class="hidden">→</button>
+    </div>
+
+    <div id="final">
+        Я люблю тебя, Яна.
+    </div>
+
+
+    <script>
+
+        // ================= CONFIG =================
+
+    const CONFIG = {
+
+        blocks: [
+            {
+                text: "Ты открыла первую открытку. Не буду врать, это мое поле экспериментов. Ты в моей власти. МХУАХАХ",
+                size: "normal"
+            },
+            {
+                text: "Я хочу что бы ты знала, насколько сильно я люблю тебя, насколько каждое усилие ради тебя, оправдывается сто-кратно.",
+                size: "normal"
+            },
+            {
+                text: "Я люблю твой голос, твои милые глаза. Я люблю твои мысли и слова.",
+                size: "normal"
+            },
+            {
+                text: "Нет ничего роднее на свете тебя, милая моя.",
+                size: "normal"
+            },
+            {
+                text: "И я буду говорить всегда, насколько ты мне важна. Не было ни дня, когда я бы сомневался, когда бы любил меньше. Я всегда безумно влюблен, настолько, что аж стыдно признавать.",
+                size: "normal"
+            },
+            {
+                text: "Спасибо тебе,за все наши чудесные моменты. За все наши дни проведенные вместе, за наши ночные диалоги, игры. Спасибо тебе за все, что ты позволила мне ощущить вместе с тобой.",
+                size: "normal"
+            },
+            {
+                text: "Потому. Прошу, прочти это, мое солнышко.",
+                size: "normal"
+            },
+            {
+                text:
+                    `Один лишь год, а кажется — века,
+Что рядом ты, любимая моя.
+Твоя ладонь так нежно горяча,
+Что без неё уже не мыслю дня.
+
+Твои глаза — как звёздный небосвод,
+В них тону я снова и опять.
+И этот наш совместный первый год
+Хочу на сотни лет я умножать.
+
+Ты — мой рассвет, мой воздух и мечта,
+Моё тепло в холодные ветра.
+Пусть будет наша вместе высота
+Прекрасней, чем вчера и позавчера.
+
+С годовщиной, Яна! Я влюблён,
+Как в первый день, а может, и сильней.
+Ты — тот единственный чудесный сон,
+Что стал реальностью судьбы моей.`,
+                size: "poem"
+            }
+        ],
+
+
+            positions: [
+                [15, 25],
+                [32, 45],
+                [18, 68],
+                [42, 82],
+                [65, 65],
+                [78, 40],
+                [62, 20],
+                [50, 50]
+            ],
+
+
+            particleCount: 45,
+            clickFrequency: 520,
+            lineDuration: 1600
+
+        };
+
+
+
+        // ================= PARTICLES =================
+
+        for (let i = 0; i < CONFIG.particleCount; i++) {
+
+            let p = document.createElement("div");
+
+            p.className = "particle";
+
+            p.style.left = Math.random() * 100 + "%";
+            p.style.animationDuration = (8 + Math.random() * 12) + "s";
+            p.style.animationDelay = (-Math.random() * 15) + "s";
+
+            document
+                .getElementById("particles")
+                .appendChild(p);
+        }
+
+
+
+        // ================= BLOCKS =================
+
+        const scene = document.getElementById("scene");
+        const svg = document.getElementById("lines");
+
+        let blocks = [];
+        let lines = [];
+
+        let index = 0;
+        let busy = false;
+
+
+
+        CONFIG.blocks.forEach((item, i) => {
+
+            let div = document.createElement("div");
+
+            div.className =
+                "block " + (item.size === "poem" ? "poem" : "");
+
+
+            div.innerHTML =
+                item.text.replace(/\n/g, "<br>");
+
+
+            let [x, y] = CONFIG.positions[i];
+
+            div.style.left = x + "%";
+            div.style.top = y + "%";
+
+
+            scene.appendChild(div);
+
+            blocks.push(div);
+
+        });
+
+
+
+        // ================= DRAW LINES =================
+
+        function drawLines() {
+
+            svg.innerHTML = "";
+            lines = [];
+
+
+            const sceneRect =
+                scene.getBoundingClientRect();
+
+
+            svg.setAttribute(
+                "viewBox",
+                `0 0 ${sceneRect.width} ${sceneRect.height}`
+            );
+
+
+
+            for (let i = 0; i < blocks.length - 1; i++) {
+
+
+                const a =
+                    blocks[i].getBoundingClientRect();
+
+                const b =
+                    blocks[i + 1].getBoundingClientRect();
+
+
+
+                let x1 =
+                    a.left + a.width / 2 - sceneRect.left;
+
+                let y1 =
+                    a.top + a.height / 2 - sceneRect.top;
+
+
+                let x2 =
+                    b.left + b.width / 2 - sceneRect.left;
+
+                let y2 =
+                    b.top + b.height / 2 - sceneRect.top;
+
+
+
+                let dx = x2 - x1;
+                let dy = y2 - y1;
+
+                let len = Math.sqrt(dx * dx + dy * dy);
+
+
+
+                let offsetA =
+                    Math.min(a.width, a.height) / 2;
+
+                let offsetB =
+                    Math.min(b.width, b.height) / 2;
+
+
+
+                x1 += dx / len * offsetA;
+                y1 += dy / len * offsetA;
+
+
+                x2 -= dx / len * offsetB;
+                y2 -= dy / len * offsetB;
+
+
+
+                let curve = Math.min(len * 0.35, 180);
+
+
+
+                let path =
+                    document.createElementNS(
+                        "http://www.w3.org/2000/svg",
+                        "path"
+                    );
+
+
+                path.setAttribute(
+                    "d",
+                    `
+                M ${x1} ${y1}
+                C ${x1 + curve} ${y1},
+                  ${x2 - curve} ${y2},
+                  ${x2} ${y2}
+                `
+                );
+
+
+                path.dataset.index = i;
+
+
+                svg.appendChild(path);
+
+                lines.push(path);
+
+            }
+
+        }
+
+
+
+        // создаём линии
+
+        drawLines();
+
+
+        window.addEventListener(
+            "resize",
+            drawLines
+        );
+
+
+
+
+        // ================= SOUND =================
+
+        function clickSound() {
+
+            let ctx = new AudioContext();
+
+            let osc = ctx.createOscillator();
+
+            let gain = ctx.createGain();
+
+
+            osc.frequency.value =
+                CONFIG.clickFrequency;
+
+
+            gain.gain.value = .05;
+
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+
+
+            osc.start();
+
+
+            gain.gain.exponentialRampToValueAtTime(
+                .001,
+                ctx.currentTime + .25
+            );
+
+
+            osc.stop(
+                ctx.currentTime + .25
+            );
+
+        }
+
+
+
+
+        // ================= START =================
+
+        // первый блок виден сразу
+
+        blocks[0].classList.add("show");
+
+        index = 0;
+
+
+
+
+        // ================= NEXT =================
+
+        const next = document.getElementById("next");
+        const arrow = document.getElementById("arrow");
+
+
+
+        next.onclick = () => {
+
+
+            if (busy) return;
+
+
+            // restart
+
+            if (index >= blocks.length - 1) {
+
+                blocks.forEach(
+                    b => b.classList.remove("show")
+                );
+
+
+                lines.forEach(
+                    l => l.classList.remove("draw")
+                );
+
+
+                blocks[0].classList.add("show");
+
+
+                index = 0;
+
+
+                next.textContent = "next";
+
+                arrow.classList.add("hidden");
+
+
+                return;
+            }
+
+
+
+            busy = true;
+
+
+
+            let currentLine =
+                lines[index];
+
+
+            if (currentLine) {
+
+                currentLine.classList.add("draw");
+
+            }
+
+
+
+            setTimeout(() => {
+
+
+                blocks[index + 1]
+                    .classList.add("show");
+
+
+                clickSound();
+
+
+                index++;
+
+
+                busy = false;
+
+
+
+                if (index === blocks.length - 1) {
+
+                    next.textContent = "Заново?";
+
+                    arrow.classList.remove("hidden");
+
+                }
+
+
+
+            }, CONFIG.lineDuration - 450);
+
+
+
+        };
+
+
+
+
+        // ================= FINAL =================
+
+        arrow.onclick = () => {
+
+
+            scene.classList.add("hidden");
+
+
+            document
+                .getElementById("controls")
+                .classList.add("hidden");
+
+
+            document
+                .getElementById("final")
+                .classList.add("visible");
+
+
+        };
+
+
+    </script>
+
+</body>
+
+</html>
