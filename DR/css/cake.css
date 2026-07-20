@@ -1,0 +1,497 @@
+/* ==========================================================
+   cake.css – УЛУЧШЕННАЯ ВЕРСИЯ
+   (форма и размеры не тронуты)
+   ========================================================== */
+
+#scene10 .content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+}
+
+/* ==========================================================
+   CAKE – основа + аура
+   ========================================================== */
+
+.cake {
+  position: relative;
+  width: 340px;
+  height: 390px;
+  animation: cakeFloat 4s ease-in-out infinite;
+  /* Глубокое волшебное свечение вместо фильтра */
+  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.4))
+    drop-shadow(0 0 35px #ffb9da) drop-shadow(0 0 70px #ff9ccf);
+}
+
+/* -------------------- Магическая пыльца вокруг ------------------ */
+.cake::before,
+.cake::after {
+  content: "";
+  position: absolute;
+  top: -30px;
+  left: -30px;
+  right: -30px;
+  bottom: -30px;
+  border-radius: 50%;
+  background: transparent;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Медленно вращающееся кольцо из светящихся точек */
+.cake::before {
+  border: 2px dashed rgba(255, 255, 255, 0.25);
+  animation: rotate 20s linear infinite;
+}
+
+/* Второе кольцо – чуть быстрее, другой размер */
+.cake::after {
+  border: 2px dotted rgba(255, 230, 240, 0.35);
+  animation: rotate 14s linear infinite reverse;
+  top: -45px;
+  left: -45px;
+  right: -45px;
+  bottom: -45px;
+}
+
+/* ==========================================================
+   CAKE LAYERS – объём, текстура, градиенты
+   ========================================================== */
+
+.cake-bottom,
+.cake-middle,
+.cake-top {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  z-index: 1;
+}
+
+/* Нижний ярус – насыщенный клубничный */
+.cake-bottom {
+  width: 270px;
+  height: 110px;
+  bottom: 0;
+  background:
+    repeating-radial-gradient(
+      circle at 30% 40%,
+      rgba(255, 255, 255, 0.15) 0px,
+      rgba(255, 255, 255, 0.15) 2px,
+      transparent 2px,
+      transparent 8px
+    ),
+    linear-gradient(180deg, #ff6f91 0%, #e63950 100%);
+  box-shadow:
+    inset 0 15px 20px rgba(255, 255, 255, 0.5),
+    inset 0 -20px 25px rgba(160, 20, 50, 0.4),
+    0 0 30px rgba(255, 105, 135, 0.7);
+}
+
+/* Средний ярус – ванильно-розовый */
+.cake-middle {
+  width: 210px;
+  height: 90px;
+  bottom: 100px;
+  background:
+    repeating-radial-gradient(
+      circle at 70% 60%,
+      rgba(255, 255, 255, 0.2) 0px,
+      rgba(255, 255, 255, 0.2) 2px,
+      transparent 2px,
+      transparent 8px
+    ),
+    linear-gradient(180deg, #fff0f5 0%, #ffb6c1 100%);
+  box-shadow:
+    inset 0 12px 18px rgba(255, 255, 255, 0.7),
+    inset 0 -18px 22px rgba(200, 100, 130, 0.25),
+    0 0 28px rgba(255, 160, 180, 0.65);
+}
+
+/* Верхний ярус – белый шоколад */
+.cake-top {
+  width: 150px;
+  height: 75px;
+  bottom: 180px;
+  background:
+    repeating-radial-gradient(
+      circle at 40% 30%,
+      rgba(255, 255, 255, 0.25) 0px,
+      rgba(255, 255, 255, 0.25) 2px,
+      transparent 2px,
+      transparent 7px
+    ),
+    linear-gradient(180deg, #ffffff 0%, #fce4ec 100%);
+  box-shadow:
+    inset 0 10px 16px rgba(255, 255, 255, 0.8),
+    inset 0 -15px 18px rgba(255, 160, 180, 0.2),
+    0 0 22px rgba(255, 220, 230, 0.9);
+}
+
+/* ==========================================================
+   CREAM DRIPS – реалистичные подтёки
+   ========================================================== */
+
+/* Основные капли на глазури */
+.icing::before,
+.icing::after {
+  content: "";
+  position: absolute;
+  background: #ffffff;
+  border-radius: 20px 20px 50% 50%;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+.icing::before {
+  width: 16px;
+  height: 36px;
+  left: 22px;
+  top: 14px;
+}
+
+.icing::after {
+  width: 20px;
+  height: 44px;
+  right: 26px;
+  top: 10px;
+}
+
+/* Капли на верхнем ярусе */
+.cake-top::before {
+  width: 14px;
+  height: 30px;
+  left: 38px;
+  top: 56px;
+  background: #fff5f8;
+  border-radius: 18px 18px 50% 50%;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.cake-top::after {
+  width: 18px;
+  height: 36px;
+  right: 28px;
+  top: 52px;
+  background: #ffffff;
+  border-radius: 20px 20px 50% 50%;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Дополнительные капли на среднем ярусе */
+.cake-middle::before {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 30px;
+  left: 25px;
+  top: 68px;
+  background: #fff0f3;
+  border-radius: 16px 16px 50% 50%;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.07);
+  z-index: 2;
+}
+
+.cake-middle::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 38px;
+  right: 30px;
+  top: 65px;
+  background: #ffebf0;
+  border-radius: 18px 18px 50% 50%;
+  box-shadow: 0 3px 7px rgba(0, 0, 0, 0.1);
+  z-index: 2;
+}
+
+/* Капли на нижнем ярусе */
+.cake-bottom::before {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 35px;
+  left: 40px;
+  top: 82px;
+  background: #ffe0e8;
+  border-radius: 18px 18px 50% 50%;
+  box-shadow: 0 3px 7px rgba(0, 0, 0, 0.08);
+  z-index: 2;
+}
+
+.cake-bottom::after {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 44px;
+  right: 45px;
+  top: 78px;
+  background: #ffd9e4;
+  border-radius: 20px 20px 50% 50%;
+  box-shadow: 0 4px 9px rgba(0, 0, 0, 0.1);
+  z-index: 2;
+}
+
+/* ==========================================================
+   ICING – глянцевая глазурь
+   ========================================================== */
+
+.icing {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 235px;
+  width: 165px;
+  height: 30px;
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #fdfdfd 30%,
+    #f2f2f2 50%,
+    #ffffff 100%
+  );
+  border-radius: 20px;
+  box-shadow:
+    inset 0 2px 8px rgba(255, 255, 255, 0.9),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.05),
+    0 0 25px rgba(255, 255, 255, 0.9),
+    0 0 40px rgba(255, 180, 220, 0.8);
+  z-index: 3;
+}
+
+/* ==========================================================
+   CANDLES – свечи с фитилём и реалистичным пламенем
+   ========================================================== */
+
+.candles {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 255px;
+  width: 130px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  z-index: 4;
+}
+
+.candle {
+  position: relative;
+  width: 12px;
+  height: 58px;
+  border-radius: 8px;
+  /* Вертикальные полоски вместо диагональных */
+  background: repeating-linear-gradient(
+    90deg,
+    #fff 0px,
+    #fff 4px,
+    #ffb6d1 4px,
+    #ffb6d1 8px
+  );
+  box-shadow:
+    inset 0 0 10px rgba(255, 255, 255, 0.9),
+    0 0 15px rgba(255, 180, 210, 0.9),
+    0 10px 15px -5px rgba(0, 0, 0, 0.2); /* тень от свечи на глазурь */
+}
+
+/* Фитиль */
+.candle::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 8px;
+  background: #2b1a10;
+  border-radius: 2px;
+  box-shadow: 0 0 2px #00000050;
+}
+
+/* ==========================================================
+   FLAMES – живое пламя
+   ========================================================== */
+
+.flame {
+  position: absolute;
+  left: 50%;
+  top: -24px;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 28px;
+  border-radius: 50% 50% 45% 45% / 65% 65% 35% 35%;
+  background: radial-gradient(
+    circle at 50% 25%,
+    #fff 0%,
+    #fff7d8 15%,
+    #ffe08a 35%,
+    #ffb14a 60%,
+    #ff6a00 85%,
+    #ff3300 100%
+  );
+  box-shadow:
+    0 0 8px #fff,
+    0 0 18px #ffd66b,
+    0 0 35px #ff9d00,
+    0 0 55px rgba(255, 120, 0, 0.8),
+    0 -5px 20px rgba(255, 255, 180, 0.7);
+  transform-origin: center bottom;
+  animation:
+    flameMove 0.15s ease-in-out infinite alternate,
+    flameGlow 1.2s ease-in-out infinite;
+  transition:
+    opacity 0.35s,
+    transform 0.35s,
+    filter 0.35s;
+}
+
+/* Внутренний язычок */
+.flame::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 5px;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 13px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff, #fff4c5 70%, transparent 100%);
+}
+
+/* Голубое основание */
+.flame::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 8px;
+  background: #006eff;
+  border-radius: 50%;
+  filter: blur(3px);
+  opacity: 0.7;
+}
+
+/* Потушенное пламя */
+.flame.out {
+  opacity: 0;
+  transform: translateX(-50%) scale(0.15);
+  filter: blur(6px);
+  animation: none;
+}
+
+/* ==========================================================
+   FINAL MESSAGE
+   ========================================================== */
+
+#finalMessage {
+  opacity: 0;
+  transform: translateY(25px) scale(0.96);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+
+#finalMessage.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* ==========================================================
+   SPARKS – частицы (через JS, оставлено без изменений)
+   ========================================================== */
+
+.spark-particle {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  background: radial-gradient(
+    circle,
+    #fff,
+    #ffe39d 45%,
+    #ff9b55 80%,
+    transparent
+  );
+  box-shadow:
+    0 0 8px #fff,
+    0 0 18px #ffd35d,
+    0 0 28px #ff9348;
+  animation: spark 0.75s ease-out forwards;
+}
+
+/* ==========================================================
+   ANIMATIONS
+   ========================================================== */
+
+@keyframes flameMove {
+  from {
+    transform: translateX(-50%) rotate(-4deg) scale(1, 0.95);
+  }
+  to {
+    transform: translateX(-50%) rotate(4deg) scale(1.08, 0.9);
+  }
+}
+
+@keyframes flameGlow {
+  0% {
+    filter: brightness(1) drop-shadow(0 0 5px #ffaa00);
+  }
+  50% {
+    filter: brightness(1.4) drop-shadow(0 0 15px #ff7700);
+  }
+  100% {
+    filter: brightness(1) drop-shadow(0 0 5px #ffaa00);
+  }
+}
+
+@keyframes cakeFloat {
+  0% {
+    transform: translateY(0) rotate(-0.8deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(0.8deg);
+  }
+  100% {
+    transform: translateY(0) rotate(-0.8deg);
+  }
+}
+
+@keyframes spark {
+  to {
+    opacity: 0;
+    transform: translate(var(--x), var(--y)) scale(0);
+  }
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.typing-text p {
+  opacity: 0;
+
+  transform: translateY(25px);
+
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+
+.typing-text p.show {
+  opacity: 1;
+
+  transform: translateY(0);
+}

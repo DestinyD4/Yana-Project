@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>Гонка на выживание</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        body {
+            background: #050505;
+            overflow: hidden;
+            font-family: 'Arial Black', Arial, sans-serif;
+            color: white;
+        }
+
+
+        /* ======================
+   СЦЕНЫ
+====================== */
+
+        .scene {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+
+        /* ======================
+   КАТ-СЦЕНЫ
+====================== */
+
+        .cutscene {
+
+            background:
+                radial-gradient(circle, #222, #000 70%);
+
+            flex-direction: column;
+            text-align: center;
+            padding: 30px;
+
+        }
+
+
+        .hero {
+
+            font-size: 100px;
+
+            animation:
+                float 2s infinite ease-in-out;
+
+        }
+
+
+        @keyframes float {
+
+            50% {
+                transform: translateY(-15px);
+            }
+
+        }
+
+
+        .story {
+
+            max-width: 650px;
+
+            font-size: 26px;
+
+            line-height: 1.5;
+
+            margin: 30px;
+
+            color: #fff;
+
+            text-shadow:
+                0 0 10px #fff;
+
+        }
+
+
+        .mainBtn {
+
+            padding: 18px 50px;
+
+            background:
+                linear-gradient(#ffe600, #ff9900);
+
+            border: none;
+
+            border-radius: 15px;
+
+            font-size: 25px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 0 30px #ffcc00;
+
+        }
+
+
+        .mainBtn:active {
+
+            transform: scale(.95);
+
+        }
+
+
+        /* ======================
+   ИГРА
+====================== */
+
+
+        #game {
+
+            background: #111;
+
+            flex-direction: column;
+
+        }
+
+
+        /* HUD */
+
+
+        #hud {
+
+            position: absolute;
+
+            top: 15px;
+
+            left: 15px;
+
+            right: 15px;
+
+            z-index: 20;
+
+        }
+
+
+        .hudBox {
+
+            background:
+                rgba(0, 0, 0, .7);
+
+            border:
+                2px solid #00ffff;
+
+            border-radius: 15px;
+
+            padding: 10px;
+
+        }
+
+
+        #time {
+
+            font-size: 28px;
+
+        }
+
+
+        .bar {
+
+            height: 18px;
+
+            background: #333;
+
+            border-radius: 20px;
+
+            overflow: hidden;
+
+            margin-top: 8px;
+
+        }
+
+
+        #progress {
+
+            height: 100%;
+
+            width: 0%;
+
+            background:
+                linear-gradient(90deg,
+                    #00ff55,
+                    #ffff00,
+                    #ff0000);
+
+        }
+
+
+
+        /* ======================
+   ДОРОГА
+====================== */
+
+
+        #road {
+
+            position: relative;
+
+            width: 360px;
+
+            height: 100vh;
+
+            overflow: hidden;
+
+            background: #383838;
+
+            border-left:
+                6px solid white;
+
+            border-right:
+                6px solid white;
+
+        }
+
+
+
+        .mark {
+
+            position: absolute;
+
+            width: 6px;
+
+            height: 100%;
+
+            background:
+                repeating-linear-gradient(to bottom,
+                    white 0px,
+                    white 60px,
+                    transparent 60px,
+                    transparent 120px);
+
+            animation:
+                roadMove .5s linear infinite;
+
+        }
+
+
+        .mark.one {
+
+            left: 118px;
+
+        }
+
+        .mark.two {
+
+            right: 118px;
+
+        }
+
+
+        @keyframes roadMove {
+
+            from {
+                background-position-y: 0;
+            }
+
+            to {
+                background-position-y: 120px;
+            }
+
+        }
+
+
+
+
+        /* ======================
+   МАШИНЫ
+====================== */
+
+
+        .car {
+
+            position: absolute;
+
+            width: 70px;
+
+            height: 105px;
+
+            border-radius: 20px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 45px;
+
+            filter:
+                drop-shadow(0 0 10px black);
+
+        }
+
+
+        .player {
+
+            bottom: 80px;
+
+            background:
+                linear-gradient(#00c8ff,
+                    #004cff);
+
+            box-shadow:
+                0 0 30px #0099ff;
+
+        }
+
+
+        .enemy {
+
+            background:
+                linear-gradient(#ff5555,
+                    #990000);
+
+        }
+
+
+        /* ======================
+ МОБИЛЬНЫЕ КНОПКИ
+====================== */
+
+
+        .mobileControls {
+
+            position: absolute;
+
+            bottom: 30px;
+
+            display: flex;
+
+            gap: 80px;
+
+            z-index: 50;
+
+        }
+
+
+        .mobileControls button {
+
+            width: 90px;
+
+            height: 70px;
+
+            font-size: 35px;
+
+            border-radius: 20px;
+
+            border: none;
+
+            background:
+                rgba(255, 255, 255, .2);
+
+            color: white;
+
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ======================
+    СТАРТ
+====================== -->
+
+
+    <div id="intro" class="scene cutscene">
+
+
+        <div class="hero">
+            🏃‍♂️
+        </div>
+
+
+        <div id="introText" class="story">
+
+        </div>
+
+
+        <button class="mainBtn" onclick="begin()">
+            ПОГНАЛИ!
+        </button>
+
+
+    </div>
+
+
+
+
+
+    <!-- ======================
+    ИГРА
+====================== -->
+
+
+    <div id="game" class="scene hidden">
+
+
+        <div id="hud">
+
+            <div class="hudBox">
+
+                <div>
+                    ⏱ Время:
+                    <span id="time">
+                        20
+                    </span>
+                    сек
+                </div>
+
+
+                <div class="bar">
+                    <div id="progress"></div>
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+
+        <div id="road">
+
+
+            <div class="mark one"></div>
+
+            <div class="mark two"></div>
+
+
+            <div id="player" class="car player">
+                🚙
+            </div>
+
+
+        </div>
+
+
+
+        <div class="mobileControls">
+
+            <button onclick="move(-1)">
+                ⬅
+            </button>
+
+            <button onclick="move(1)">
+                ➡
+            </button>
+
+        </div>
+
+
+
+    </div>
+
+
+
+
+
+    <!-- ======================
+    ФИНАЛ
+====================== -->
+
+
+    <div id="finish" class="scene cutscene hidden">
+
+
+        <div id="finishIcon" class="hero">
+            🏆
+        </div>
+
+
+        <div id="finishText" class="story">
+
+        </div>
+
+
+        <button id="finishBtn" class="mainBtn">
+
+        </button>
+
+
+    </div>
+
+
+
+
+
+    <script>
+
+
+        // ==========================
+        // ТЕКСТОВАЯ АНИМАЦИЯ
+        // ==========================
+
+
+        const introMessage =
+            "Чёрт! Я проспал! Автобус ушёл. Надо срочно догнать, иначе опоздаю на День Рождения!";
+
+
+        let textIndex = 0;
+
+
+        function typeIntro() {
+
+            if (textIndex < introMessage.length) {
+
+                document.getElementById("introText")
+                    .innerHTML += introMessage[textIndex];
+
+                textIndex++;
+
+                setTimeout(typeIntro, 35);
+
+            }
+
+        }
+
+
+        typeIntro();
+
+
+
+        // ==========================
+        // ПЕРЕМЕННЫЕ
+        // ==========================
+
+
+        let lane = 1;
+
+        let lanes = [
+            20,
+            145,
+            270
+        ];
+
+
+        let playing = false;
+
+        let seconds = 20;
+
+        let startTime;
+
+
+
+        const player =
+            document.getElementById("player");
+
+
+
+
+        // ==========================
+        // УПРАВЛЕНИЕ
+        // ==========================
+
+
+        function move(direction) {
+
+            if (!playing) return;
+
+
+            lane += direction;
+
+
+            if (lane < 0)
+                lane = 0;
+
+
+            if (lane > 2)
+                lane = 2;
+
+
+            player.style.left =
+                lanes[lane] + "px";
+
+        }
+
+
+
+        document.addEventListener(
+            "keydown",
+            e => {
+
+
+                if (e.key === "ArrowLeft")
+                    move(-1);
+
+
+                if (e.key === "ArrowRight")
+                    move(1);
+
+
+            });
+
+
+        // свайпы
+
+        let touchX;
+
+
+        document.addEventListener(
+            "touchstart",
+            e => {
+
+                touchX = e.changedTouches[0].clientX;
+
+            });
+
+
+        document.addEventListener(
+            "touchend",
+            e => {
+
+
+                let diff =
+                    e.changedTouches[0].clientX - touchX;
+
+
+                if (diff > 50)
+                    move(1);
+
+
+                if (diff < -50)
+                    move(-1);
+
+
+
+            });
+
+
+
+
+
+        // ==========================
+        // СТАРТ ИГРЫ
+        // ==========================
+
+
+        function begin() {
+
+
+            document.getElementById("intro")
+                .classList.add("hidden");
+
+
+            document.getElementById("game")
+                .classList.remove("hidden");
+
+
+
+            playing = true;
+
+            lane = 1;
+
+            player.style.left =
+                lanes[lane] + "px";
+
+
+            startTime = Date.now();
+
+
+            gameLoop();
+
+
+        }
+
+
+
+        function gameLoop() {
+
+
+            if (!playing)
+                return;
+
+
+
+            let passed =
+                (Date.now() - startTime) / 1000;
+
+
+            let left =
+                Math.max(
+                    0,
+                    20 - passed
+                );
+
+
+
+            document.getElementById("time")
+                .innerHTML =
+                left.toFixed(1);
+
+
+
+            document.getElementById("progress")
+                .style.width =
+                (passed / 20 * 100) + "%";
+
+
+
+            if (left <= 0) {
+
+                win();
+
+                return;
+
+            }
+
+
+
+            requestAnimationFrame(gameLoop);
+
+        }
+
+        // ==========================
+            // ВРАГИ И ГОНКА
+            // ==========================
+
+
+            let enemies = [];
+
+            let spawnTimer;
+
+            let difficulty = 1;
+
+
+
+            const enemyCars = [
+                "🚗",
+                "🚕",
+                "🚓",
+                "🚙",
+                "🏎️"
+            ];
+
+
+
+
+            // ==========================
+            // СОЗДАНИЕ ВРАГА
+            // ==========================
+
+
+            function spawnEnemy() {
+
+
+                if (!playing)
+                    return;
+
+
+
+                let enemy = document.createElement("div");
+
+
+                enemy.className =
+                    "car enemy";
+
+
+
+                enemy.innerHTML =
+                    enemyCars[
+                    Math.floor(
+                        Math.random() * enemyCars.length
+                    )
+                    ];
+
+
+
+                let enemyLane =
+                    Math.floor(
+                        Math.random() * 3
+                    );
+
+
+
+                enemy.dataset.lane =
+                    enemyLane;
+
+
+
+                enemy.style.left =
+                    lanes[enemyLane] + "px";
+
+
+
+                enemy.style.top =
+                    "-130px";
+
+
+
+                document
+                    .getElementById("road")
+                    .appendChild(enemy);
+
+
+
+                enemies.push(enemy);
+
+
+
+
+                let speed =
+                    5 +
+                    Math.random() * 4 +
+                    difficulty;
+
+
+
+                let y = -130;
+
+
+
+                let moveEnemy = setInterval(() => {
+
+
+                    if (!playing) {
+
+                        clearInterval(moveEnemy);
+
+                        return;
+
+                    }
+
+
+
+                    y += speed;
+
+
+                    enemy.style.top =
+                        y + "px";
+
+
+
+
+
+                    // столкновение
+
+
+                    if (checkCrash(player, enemy)) {
+
+
+                        clearInterval(moveEnemy);
+
+                        lose();
+
+
+                    }
+
+
+
+
+                    if (y > window.innerHeight + 150) {
+
+
+                        enemy.remove();
+
+
+                        clearInterval(moveEnemy);
+
+
+                        enemies =
+                            enemies.filter(
+                                x => x !== enemy
+                            );
+
+
+                    }
+
+
+
+                }, 30);
+
+
+
+            }
+
+
+
+
+
+            // ==========================
+            // СТОЛКНОВЕНИЕ
+            // ==========================
+
+
+            function checkCrash(a, b) {
+
+
+                let A =
+                    a.getBoundingClientRect();
+
+
+                let B =
+                    b.getBoundingClientRect();
+
+
+
+                let padding = 15;
+
+
+
+                return !(
+                    A.right - padding < B.left ||
+                    A.left + padding > B.right ||
+                    A.bottom - padding < B.top ||
+                    A.top + padding > B.bottom
+                );
+
+
+
+            }
+
+
+
+
+            // ==========================
+            // ЗАПУСК СПАВНА
+            // ==========================
+
+
+            function startTraffic() {
+
+
+                spawnTimer =
+                    setInterval(() => {
+
+
+                        spawnEnemy();
+
+
+                    }, 900);
+
+
+
+            }
+
+
+
+            // ==========================
+            // УСКОРЕНИЕ
+            // ==========================
+
+
+            setInterval(() => {
+
+
+                if (playing) {
+
+                    difficulty += 0.25;
+
+
+                }
+
+
+
+            }, 5000);
+
+
+
+
+
+
+            // ==========================
+            // ПЕРЕПИСЫВАЕМ BEGIN
+            // ==========================
+
+
+            let oldBegin = begin;
+
+
+
+            begin = function () {
+
+
+                oldBegin();
+
+
+                startTraffic();
+
+
+            };
+
+
+
+
+
+            // ==========================
+            // ПОБЕДА
+            // ==========================
+
+
+            function win() {
+
+
+                playing = false;
+
+
+                clearInterval(spawnTimer);
+
+
+
+                enemies.forEach(e => e.remove());
+
+                enemies = [];
+
+
+
+                document
+                    .getElementById("game")
+                    .classList.add("hidden");
+
+
+
+                document
+                    .getElementById("finish")
+                    .classList.remove("hidden");
+
+
+
+                document
+                    .getElementById("finishIcon")
+                    .innerHTML =
+                    "🎉";
+
+
+
+                document
+                    .getElementById("finishText")
+                    .innerHTML =
+                    "Фух, успел! Теперь найти подарок...";
+
+
+
+                let btn =
+                    document.getElementById("finishBtn");
+
+
+                btn.innerHTML =
+                    "ДАЛЬШЕ";
+
+
+
+                btn.onclick = () => {
+
+
+                    alert(
+                        "🎁 Продолжение истории скоро..."
+                    );
+
+
+                };
+
+
+
+            }
+
+
+
+
+
+            // ==========================
+            // ПОРАЖЕНИЕ
+            // ==========================
+
+
+            function lose() {
+
+
+                playing = false;
+
+
+                clearInterval(spawnTimer);
+
+
+
+                enemies.forEach(e => {
+
+                    e.remove();
+
+                });
+
+
+                enemies = [];
+
+
+
+                document
+                    .getElementById("game")
+                    .classList.add("hidden");
+
+
+
+                document
+                    .getElementById("finish")
+                    .classList.remove("hidden");
+
+
+
+                document
+                    .getElementById("finishIcon")
+                    .innerHTML =
+                    "💥";
+
+
+
+                document
+                    .getElementById("finishText")
+                    .innerHTML =
+                    "Разъебался в хлам... Машина вдребезги.";
+
+
+
+                let btn =
+                    document.getElementById("finishBtn");
+
+
+
+                btn.innerHTML =
+                    "ЕЩЁ РАЗ";
+
+
+
+                btn.onclick = () => {
+
+
+                    document
+                        .getElementById("finish")
+                        .classList.add("hidden");
+
+
+                    begin();
+
+
+                };
+
+
+
+            }
+
+            // ==========================
+                // ФИНАЛЬНЫЕ ЭФФЕКТЫ
+                // ==========================
+
+
+                // ==========================
+                // ЗВУКОВОЙ ДВИЖОК
+                // ==========================
+
+
+                let audioCtx;
+
+
+                function sound(freq, duration, type = "sine") {
+
+
+                    try {
+
+
+                        if (!audioCtx)
+                            audioCtx =
+                                new AudioContext();
+
+
+
+                        let osc =
+                            audioCtx.createOscillator();
+
+
+                        let gain =
+                            audioCtx.createGain();
+
+
+
+                        osc.type = type;
+
+                        osc.frequency.value = freq;
+
+
+                        gain.gain.value = .15;
+
+
+
+                        osc.connect(gain);
+
+                        gain.connect(
+                            audioCtx.destination
+                        );
+
+
+
+                        osc.start();
+
+
+                        gain.gain.exponentialRampToValueAtTime(
+                            0.001,
+                            audioCtx.currentTime + duration
+                        );
+
+
+                        osc.stop(
+                            audioCtx.currentTime + duration
+                        );
+
+
+                    } catch (e) { }
+
+
+
+                }
+
+
+
+
+
+                // ==========================
+                // ЗВУК ДВИГАТЕЛЯ
+                // ==========================
+
+
+                let engineSound;
+
+
+                function startEngine() {
+
+
+                    if (engineSound)
+                        return;
+
+
+                    engineSound = setInterval(() => {
+
+
+                        if (playing) {
+
+                            sound(
+                                90 + Math.random() * 30,
+                                0.08,
+                                "sawtooth"
+                            );
+
+
+                        }
+
+
+                    }, 300);
+
+
+
+                }
+
+
+
+
+
+
+                // ==========================
+                // ПЕРЕХВАТ СТАРТА
+                // ==========================
+
+
+                let originalBegin = begin;
+
+
+                begin = function () {
+
+
+                    originalBegin();
+
+
+                    startEngine();
+
+
+                    sound(500, .15, "square");
+
+
+                };
+
+
+
+
+
+                // ==========================
+                // ВЗРЫВ
+                // ==========================
+
+
+                function explosion() {
+
+
+                    let boom =
+                        document.createElement("div");
+
+
+                    boom.innerHTML = "💥";
+
+
+                    boom.style.position = "absolute";
+
+                    boom.style.left =
+                        player.offsetLeft + "px";
+
+
+                    boom.style.top =
+                        player.offsetTop + "px";
+
+
+                    boom.style.fontSize = "90px";
+
+                    boom.style.zIndex = 200;
+
+
+
+                    document
+                        .getElementById("road")
+                        .appendChild(boom);
+
+
+
+                    let scale = 1;
+
+
+
+                    let anim = setInterval(() => {
+
+
+                        scale += 0.15;
+
+
+                        boom.style.transform =
+                            `scale(${scale})`;
+
+
+                        boom.style.opacity =
+                            1 - (scale / 5);
+
+
+
+                        if (scale > 5) {
+
+
+                            boom.remove();
+
+                            clearInterval(anim);
+
+
+                        }
+
+
+
+                    }, 40);
+
+
+
+                    sound(
+                        40,
+                        0.5,
+                        "sawtooth"
+                    );
+
+
+
+                }
+
+
+
+
+
+
+                // ==========================
+                // ТРЯСКА ЭКРАНА
+                // ==========================
+
+
+                function shake() {
+
+
+                    let game =
+                        document.getElementById("game");
+
+
+                    let power = 15;
+
+
+                    let count = 0;
+
+
+
+                    let timer =
+                        setInterval(() => {
+
+
+                            let x =
+                                (Math.random() - .5)
+                                * power;
+
+
+                            let y =
+                                (Math.random() - .5)
+                                * power;
+
+
+
+                            game.style.transform =
+                                `
+translate(
+${x}px,
+${y}px
+)
+`;
+
+
+
+                            count++;
+
+
+
+                            if (count > 15) {
+
+
+                                clearInterval(timer);
+
+                                game.style.transform = "";
+
+                            }
+
+
+
+                        }, 30);
+
+
+                }
+
+
+
+
+
+
+
+                // ==========================
+                // ЗАМЕНА ПРОИГРЫША
+                // ==========================
+
+
+                let oldLose = lose;
+
+
+
+                lose = function () {
+
+
+                    explosion();
+
+
+                    shake();
+
+
+                    sound(
+                        70,
+                        0.8,
+                        "square"
+                    );
+
+
+
+                    setTimeout(() => {
+
+
+                        oldLose();
+
+
+                    }, 600);
+
+
+
+                };
+
+
+
+
+
+
+
+                // ==========================
+                // ЭФФЕКТ СКОРОСТИ
+                // ==========================
+
+
+                let speedLines = [];
+
+
+                function createSpeed() {
+
+
+                    for (let i = 0; i < 15; i++) {
+
+
+                        let line =
+                            document.createElement("div");
+
+
+
+                        line.style.position =
+                            "absolute";
+
+
+                        line.style.width = "3px";
+
+
+                        line.style.height =
+                            Math.random() * 80 + 40 + "px";
+
+
+
+                        line.style.background =
+                            "white";
+
+
+
+                        line.style.opacity = ".4";
+
+
+
+                        line.style.left =
+                            Math.random() * 100 + "%";
+
+
+                        line.style.top =
+                            "-100px";
+
+
+
+                        line.style.zIndex = 5;
+
+
+
+                        document
+                            .getElementById("game")
+                            .appendChild(line);
+
+
+
+                        speedLines.push(line);
+
+
+
+                    }
+
+
+
+                }
+
+
+
+                function animateSpeed() {
+
+
+                    speedLines.forEach(line => {
+
+
+                        let y =
+                            parseInt(line.style.top);
+
+
+
+                        y += 15;
+
+
+
+                        if (y >
+                            window.innerHeight)
+                            y = -100;
+
+
+
+                        line.style.top = y + "px";
+
+
+
+                    });
+
+
+
+                    if (playing)
+                        requestAnimationFrame(
+                            animateSpeed
+                        );
+
+
+                }
+
+
+
+
+                // ==========================
+                // ОЧКИ
+                // ==========================
+
+
+                let score = 0;
+
+
+                let best =
+                    localStorage.getItem(
+                        "bestRace"
+                    ) || 0;
+
+
+
+
+                function updateScore() {
+
+
+                    if (!playing)
+                        return;
+
+
+
+                    score++;
+
+
+                    if (score % 20 === 0) {
+
+
+                        document
+                            .getElementById("time")
+                            .innerHTML =
+                            "⭐ " + score;
+
+
+
+                    }
+
+
+
+                    requestAnimationFrame(
+                        updateScore
+                    );
+
+
+
+                }
+
+
+
+
+                // ==========================
+                // ФИНИШ С ОЧКАМИ
+                // ==========================
+
+
+                let oldWin = win;
+
+
+                win = function () {
+
+
+
+                    if (score > best) {
+
+
+                        best = score;
+
+
+                        localStorage.setItem(
+                            "bestRace",
+                            best
+                        );
+
+
+
+                    }
+
+
+
+                    oldWin();
+
+
+
+                    document
+                        .getElementById("finishText")
+                        .innerHTML +=
+                        `
+<br><br>
+⭐ Очки: ${score}
+<br>
+🏆 Рекорд: ${best}
+`;
+
+
+
+                };
+
+
+
+
+
+
+
+                // ==========================
+                // СТАРТ ВСЕХ ЭФФЕКТОВ
+                // ==========================
+
+
+                let previousBegin = begin;
+
+
+                begin = function () {
+
+
+                    score = 0;
+
+
+                    previousBegin();
+
+
+                    createSpeed();
+
+
+                    animateSpeed();
+
+
+                    updateScore();
+
+
+                };
+
+
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,596 @@
+/* ==========================================================
+   style.css
+   Основной стиль проекта (УЛУЧШЕННАЯ ВЕРСТКА)
+   Тёмный фон + мягкий розовый неон + крупные модули
+   ========================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: "Montserrat", sans-serif;
+  background: #2e1a24;
+  color: #f5e7ed;
+}
+
+:root {
+  --bg-dark: #3a2430;
+  --bg-mid: #563b4a;
+  --accent: #f2b5c5;
+  --accent-soft: #efd3dc;
+  --lavender: #d4c3d7;
+  --champagne: #fae3df;
+  --white: #ffffff;
+  --text: #f9ebf0;
+}
+
+body {
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(250, 227, 223, 0.12) 0%,
+      transparent 40%,
+      rgba(212, 195, 215, 0.1) 70%,
+      transparent 100%
+    ),
+    radial-gradient(ellipse at 30% 30%, #5e4352 0%, #3d2b36 60%, #261a21 100%);
+  background-size:
+    100% 300%,
+    auto;
+  animation: gradientFlow 12s ease-in-out infinite alternate;
+}
+
+#particles {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+#sceneContainer {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+
+  /* новые строки */
+  perspective: 1200px;
+  transition: transform 0.4s ease-out;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform: translateX(100%);
+  opacity: 0;
+  transition:
+    transform 0.8s ease,
+    opacity 0.8s ease;
+  z-index: 1;
+  transform-style: preserve-3d; /* ← добавь эту строку */
+}
+
+.scene.active {
+  transform: translateX(0);
+  opacity: 1;
+  z-index: 5;
+}
+
+.scene.exit {
+  transform: translateX(-100%);
+  opacity: 0;
+}
+
+/* ==========================================================
+   КОНТЕНТ – увеличен max-width и отступы
+   ========================================================== */
+.content {
+  width: 1400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 50px;
+  z-index: 5;
+  transform-style: preserve-3d; /* ← добавь */
+}
+
+/* ==========================================================
+   ЗАГОЛОВКИ – крупнее
+   ========================================================== */
+h1 {
+  font-size: 120px; /* было 72px */
+  font-weight: 700;
+  color: var(--white);
+  text-shadow: 0 2px 15px rgba(242, 181, 197, 0.7);
+}
+
+.big {
+  font-size: 140px; /* было 84px */
+}
+
+h2 {
+  font-size: 64px; /* было 42px */
+  color: var(--white);
+  font-weight: 600;
+}
+
+/* нежное свечение вместо неона */
+.neon {
+  text-shadow:
+    0 0 8px #fff,
+    0 0 18px var(--accent-soft),
+    0 0 30px var(--accent),
+    0 0 50px var(--lavender);
+  color: #ffffff;
+}
+
+.love-title {
+  font-size: 160px; /* было 110px */
+  color: #ffffff;
+  letter-spacing: 3px;
+  text-shadow:
+    0 0 10px #fff,
+    0 0 22px var(--champagne),
+    0 0 40px var(--accent-soft),
+    0 0 65px var(--accent),
+    0 0 100px var(--lavender);
+}
+
+/* ==========================================================
+   ТЕКСТ
+   ========================================================== */
+p {
+  font-size: 32px; /* было 24px */
+  line-height: 1.7;
+  max-width: 1100px; /* чуть шире */
+  color: var(--text);
+}
+
+.placeholder {
+  color: var(--accent-soft);
+  font-style: italic;
+}
+
+/* ==========================================================
+   ГАЛЕРЕЯ – изображения крупнее
+   ========================================================== */
+.gallery {
+  display: flex;
+  gap: 50px; /* больше воздуха */
+  margin-top: 10px;
+}
+
+.gallery img {
+  width: 360px; /* было 260px */
+  height: 480px; /* было 360px */
+  object-fit: cover;
+  border-radius: 24px; /* плавнее */
+  border: 3px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.3),
+    0 0 25px var(--accent);
+  transition: 0.3s ease;
+}
+
+.gallery img:hover {
+  transform: scale(1.02);
+  box-shadow:
+    0 18px 35px rgba(0, 0, 0, 0.4),
+    0 0 35px var(--accent);
+}
+
+/* ==========================================================
+   БОЛЬШОЕ ФОТО – ещё крупнее
+   ========================================================== */
+.main-photo {
+  width: 580px; /* было 420px */
+  border-radius: 28px;
+  border: 3px solid rgba(255, 255, 255, 0.8);
+  box-shadow:
+    0 15px 35px rgba(0, 0, 0, 0.4),
+    0 0 30px var(--champagne);
+}
+
+/* ==========================================================
+   СКРЫТАЯ ГАЛЕРЕЯ – изображения крупнее
+   ========================================================== */
+.hidden-gallery {
+  display: flex;
+
+  gap: 40px;
+
+  opacity: 0;
+
+  visibility: hidden;
+
+  transform: translateY(30px);
+
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+
+.hidden-gallery img {
+  width: 300px;
+
+  height: 400px;
+
+  object-fit: cover;
+
+  border-radius: 20px;
+
+  box-shadow:
+    0 10px 22px rgba(0, 0, 0, 0.35),
+    0 0 20px var(--accent-soft);
+}
+
+.hidden-gallery.show {
+  opacity: 1;
+
+  visibility: visible;
+
+  transform: translateY(0);
+}
+/* ==========================================================
+   КНОПКИ – крупные, с большим отступом
+   ========================================================== */
+button {
+  cursor: pointer;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  outline: none;
+  padding: 22px 55px; /* было 15px 38px */
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  color: #ffffff;
+  font-size: 24px; /* было 20px */
+  font-weight: 600;
+  transition: 0.35s;
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.3),
+    0 0 20px var(--accent-soft);
+  margin: 15px 0; /* дополнительный вертикальный отступ */
+}
+
+/* Увеличиваем расстояние между соседними кнопками внутри одной сцены */
+.content > button + button {
+  margin-top: 40px; /* специально для кнопок "Продолжение" и "Далее" */
+}
+
+button:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.5),
+    0 0 30px var(--accent),
+    0 0 50px var(--lavender);
+  border-color: var(--accent-soft);
+}
+
+/* ==========================================================
+   ПЛАВАЮЩИЕ АССОЦИАЦИИ
+   ========================================================== */
+
+/* ==========================================================
+   ОБЛАКО АССОЦИАЦИЙ
+   ========================================================== */
+
+.floating-icons {
+  width: 900px;
+  height: 320px;
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  justify-content: center;
+
+  align-content: center;
+
+  gap: 35px 55px;
+}
+
+/* базовый стиль */
+
+.floating-icons span {
+  display: inline-block;
+
+  color: #ffffff;
+
+  font-weight: 600;
+
+  text-shadow:
+    0 0 8px #ffffff,
+    0 0 20px var(--accent-soft),
+    0 0 45px var(--accent);
+
+  animation: wordFloat 6s ease-in-out infinite;
+}
+
+/* размеры */
+
+.word-big {
+  font-size: 72px;
+}
+
+.word-medium {
+  font-size: 48px;
+}
+
+.word-small {
+  font-size: 34px;
+}
+
+/* индивидуальные задержки */
+
+.floating-icons span:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.floating-icons span:nth-child(2) {
+  animation-delay: 1s;
+}
+
+.floating-icons span:nth-child(3) {
+  animation-delay: 2s;
+}
+
+.floating-icons span:nth-child(4) {
+  animation-delay: 3s;
+}
+
+.floating-icons span:nth-child(5) {
+  animation-delay: 1.5s;
+}
+
+.floating-icons span:nth-child(6) {
+  animation-delay: 2.5s;
+}
+
+.floating-icons span:nth-child(7) {
+  animation-delay: 4s;
+}
+
+.floating-icons span:nth-child(8) {
+  animation-delay: 5s;
+}
+
+@keyframes wordFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+/* ==========================================================
+   ТЕКСТ ПОСТРОЧНО
+   ========================================================== */
+.typing-text {
+  display: flex;
+  flex-direction: column;
+  gap: 18px; /* строки не слипаются */
+  max-width: 1000px;
+}
+
+.typing-text p {
+  opacity: 0;
+}
+
+/* ==========================================================
+   ПЛЕЕР – шире, с крупными элементами
+   ========================================================== */
+.player {
+  width: 800px; /* было 640px */
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  border-radius: 28px;
+  padding: 40px; /* было 30px */
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  box-shadow:
+    0 15px 35px rgba(0, 0, 0, 0.4),
+    0 0 30px var(--accent);
+  transition: 0.35s;
+}
+
+.player:hover {
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 20px 45px rgba(0, 0, 0, 0.55),
+    0 0 45px var(--accent);
+}
+
+.track-name {
+  font-size: 24px; /* было 20px */
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* Время трека */
+.time {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  font-size: 20px; /* было 18px */
+  color: var(--accent-soft);
+  font-weight: 600;
+}
+
+/* Плеер при воспроизведении */
+.player.playing {
+  box-shadow:
+    0 0 18px var(--accent-soft),
+    0 0 35px var(--accent),
+    0 0 65px var(--lavender),
+    0 0 100px var(--accent);
+}
+
+/* Прогресс-бар */
+.progress {
+  width: 100%;
+  height: 12px; /* чуть толще */
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.progress-fill {
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-soft), var(--accent));
+  border-radius: 20px;
+  box-shadow: 0 0 10px var(--accent);
+}
+
+/* ==========================================================
+   ФИНАЛЬНОЕ СООБЩЕНИЕ – огромное
+   ========================================================== */
+#finalMessage {
+  opacity: 0;
+  font-size: 110px; /* было 82px */
+  color: #ffffff;
+  text-shadow:
+    0 0 15px #fff,
+    0 0 25px var(--champagne),
+    0 0 45px var(--accent),
+    0 0 70px var(--lavender),
+    0 0 100px var(--accent-soft);
+}
+
+#finalMessage.show {
+  opacity: 1;
+}
+
+/* ==========================================================
+   ОБЩИЕ ИЗОБРАЖЕНИЯ
+   ========================================================== */
+img {
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+audio {
+  display: none;
+}
+
+@keyframes gradientFlow {
+  0% {
+    background-position:
+      0% 0%,
+      0% 0%;
+  }
+  100% {
+    background-position:
+      0% 100%,
+      0% 0%;
+  }
+}
+
+/* ==========================================================
+   3D ГЛУБИНА ДЛЯ ПАРАЛЛАКСА
+   ========================================================== */
+h1,
+h2,
+.love-title,
+.neon {
+  transform: translateZ(80px);
+}
+
+.gallery img,
+.main-photo {
+  transform: translateZ(50px);
+}
+
+button {
+  transform: translateZ(30px);
+}
+
+p,
+.typing-text,
+.placeholder {
+  transform: translateZ(20px);
+}
+
+.floating-icons span {
+  transform: translateZ(40px);
+}
+
+.player {
+  transform: translateZ(60px);
+}
+
+.hidden-gallery img {
+  transform: translateZ(30px);
+}
+
+#finalMessage {
+  transform: translateZ(100px);
+}
+
+.playlist {
+  width: 100%;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 12px;
+
+  margin-top: 25px;
+}
+
+.playlist-item {
+  padding: 14px 25px;
+
+  border-radius: 20px;
+
+  background: rgba(255, 255, 255, 0.08);
+
+  border: 1px solid rgba(255, 255, 255, 0.25);
+
+  color: white;
+
+  font-size: 20px;
+
+  cursor: pointer;
+
+  transition: 0.35s;
+}
+
+.playlist-item:hover {
+  transform: translateX(8px);
+
+  box-shadow: 0 0 25px var(--accent-soft);
+}
+
+.playlist-item.active {
+  background: rgba(242, 181, 197, 0.25);
+
+  box-shadow:
+    0 0 20px var(--accent),
+    inset 0 0 20px rgba(255, 255, 255, 0.15);
+}

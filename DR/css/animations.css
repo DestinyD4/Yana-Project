@@ -1,0 +1,419 @@
+/* ==========================================================
+   animations.css
+   Все анимации проекта (улучшенные под тёмную тему)
+
+   Здесь находятся:
+   • смена сцен
+   • неоновое мерцание
+   • плавное появление
+   • всплывающие фотографии
+   • парящие сердечки
+   • иконки
+   • раскрытие текста
+   • пульсация кнопок
+   • финальное сообщение
+   • искры
+   • анимации торта (кроме самого рисунка)
+   ========================================================== */
+
+/* ----------------------------------------------------------
+   Переменные (должны совпадать с style.css)
+   ---------------------------------------------------------- */
+:root {
+  --accent: #f2b5c5;
+  --accent-soft: #efd3dc;
+  --lavender: #d4c3d7;
+  --champagne: #fae3df;
+  --bg-dark: #3a2430;
+}
+
+/* ==========================================================
+   Базовые появления
+   ========================================================== */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.8s ease forwards;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fadeUp 0.8s ease forwards;
+}
+
+/* ==========================================================
+   Масштабирование фотографии
+   ========================================================== */
+
+@keyframes photoAppear {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.appear-photo {
+  animation: photoAppear 1.2s ease forwards;
+}
+
+/* ==========================================================
+   Неоновая пульсация (мягкая, для .neon)
+   ========================================================== */
+@keyframes neonPulse {
+  0% {
+    text-shadow:
+      0 0 8px #fff,
+      0 0 18px var(--accent-soft),
+      0 0 30px var(--accent),
+      0 0 50px var(--lavender);
+  }
+  50% {
+    text-shadow:
+      0 0 12px #fff,
+      0 0 28px var(--accent-soft),
+      0 0 45px var(--accent),
+      0 0 70px var(--lavender),
+      0 0 90px var(--accent-soft);
+  }
+  100% {
+    text-shadow:
+      0 0 8px #fff,
+      0 0 18px var(--accent-soft),
+      0 0 30px var(--accent),
+      0 0 50px var(--lavender);
+  }
+}
+
+.neon {
+  animation: neonPulse 3s ease-in-out infinite;
+}
+
+/* ==========================================================
+   Пульсация главного заголовка "Я люблю тебя, Яна"
+   ========================================================== */
+@keyframes lovePulse {
+  0% {
+    transform: scale(1);
+    text-shadow:
+      0 0 10px #fff,
+      0 0 22px var(--champagne),
+      0 0 40px var(--accent-soft),
+      0 0 65px var(--accent),
+      0 0 100px var(--lavender);
+  }
+  50% {
+    transform: scale(1.03);
+    text-shadow:
+      0 0 15px #fff,
+      0 0 32px var(--champagne),
+      0 0 60px var(--accent-soft),
+      0 0 90px var(--accent),
+      0 0 140px var(--lavender);
+  }
+  100% {
+    transform: scale(1);
+    text-shadow:
+      0 0 10px #fff,
+      0 0 22px var(--champagne),
+      0 0 40px var(--accent-soft),
+      0 0 65px var(--accent),
+      0 0 100px var(--lavender);
+  }
+}
+
+.love-title {
+  animation: lovePulse 2.8s infinite;
+}
+
+/* ==========================================================
+   Появление строк текста (построчно)
+   ========================================================== */
+@keyframes lineAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.typing-text p.show {
+  animation: lineAppear 0.7s ease forwards;
+}
+
+/* ==========================================================
+   Кнопки: мягкое свечение
+   ========================================================== */
+@keyframes buttonGlow {
+  0% {
+    box-shadow:
+      0 0 8px var(--accent-soft),
+      0 0 20px var(--accent);
+  }
+  50% {
+    box-shadow:
+      0 0 14px var(--accent-soft),
+      0 0 34px var(--accent),
+      0 0 55px var(--lavender);
+  }
+  100% {
+    box-shadow:
+      0 0 8px var(--accent-soft),
+      0 0 20px var(--accent);
+  }
+}
+
+button {
+  animation: buttonGlow 3s infinite;
+}
+
+/* ==========================================================
+   Летающие иконки (плавное парение)
+   ========================================================== */
+@keyframes floatSlow {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-18px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.floating-icons span {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+.floating-icons span:nth-child(2) {
+  animation-delay: 1s;
+}
+.floating-icons span:nth-child(3) {
+  animation-delay: 2s;
+}
+.floating-icons span:nth-child(4) {
+  animation-delay: 3s;
+}
+
+/* ==========================================================
+   Парящие сердечки (если используются)
+   ========================================================== */
+@keyframes floatHeart {
+  0% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-140px) scale(1.2);
+    opacity: 0;
+  }
+}
+
+.heart {
+  position: absolute;
+  color: var(--accent);
+  animation: floatHeart 5s linear infinite;
+}
+
+/* ==========================================================
+   Светящиеся точки (мерцание)
+   ========================================================== */
+@keyframes sparkle {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1.4);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.6);
+    opacity: 0.3;
+  }
+}
+
+.spark {
+  animation: sparkle 2.8s infinite;
+}
+
+/* ==========================================================
+   Скрытая галерея: появление
+   ========================================================== */
+.hidden-gallery {
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+  transform: translateY(25px);
+}
+
+.hidden-gallery.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* ==========================================================
+   Финальное сообщение: эффектное появление
+   ========================================================== */
+@keyframes finalGlow {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+#finalMessage.show {
+  animation: finalGlow 1s ease forwards;
+}
+
+/* ==========================================================
+   Искры (после задувания свечей)
+   ========================================================== */
+@keyframes sparkFly {
+  from {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--x), var(--y)) scale(0);
+  }
+}
+
+.spark-particle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow:
+    0 0 10px var(--accent),
+    0 0 20px var(--lavender);
+  animation: sparkFly 0.9s ease-out forwards;
+}
+
+/* ==========================================================
+   Лёгкое покачивание фотографий
+   ========================================================== */
+@keyframes imageFloat {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.gallery img,
+.main-photo {
+  animation: imageFloat 6s ease-in-out infinite;
+}
+
+/* ==========================================================
+   Мерцание плеера
+   ========================================================== */
+@keyframes playerGlow {
+  0% {
+    box-shadow:
+      0 0 10px var(--accent-soft),
+      0 0 30px var(--accent);
+  }
+  50% {
+    box-shadow:
+      0 0 18px var(--accent-soft),
+      0 0 45px var(--accent),
+      0 0 70px var(--lavender);
+  }
+  100% {
+    box-shadow:
+      0 0 10px var(--accent-soft),
+      0 0 30px var(--accent);
+  }
+}
+
+.player {
+  animation: playerGlow 4s infinite;
+}
+
+/* ==========================================================
+   Кнопка «Задуть»: свечение + покачивание
+   ========================================================== */
+@keyframes blowButtonFloat {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+#blowBtn {
+  animation:
+    buttonGlow 3s infinite,
+    blowButtonFloat 2s ease-in-out infinite;
+}
+
+/* ==========================================================
+   Легкий поп-эффект при активации сцены
+   ========================================================== */
+@keyframes scenePop {
+  from {
+    transform: scale(0.98);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.scene.active .content {
+  animation: scenePop 0.8s ease;
+}

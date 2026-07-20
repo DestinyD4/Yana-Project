@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>С Днём Рождения, Яна ❤️</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Основные стили -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Анимации -->
+    <link rel="stylesheet" href="css/animations.css">
+
+    <!-- Торт -->
+    <link rel="stylesheet" href="css/cake.css">
+
+</head>
+
+<body>
+
+    <!-- ===================================================== -->
+    <!-- Canvas с частицами -->
+    <!-- ===================================================== -->
+
+    <canvas id="particles"></canvas>
+
+
+    <!-- ===================================================== -->
+    <!-- Контейнер всех сцен -->
+    <!-- ===================================================== -->
+
+    <main id="sceneContainer">
+
+        <!-- ================================================= -->
+        <!-- СЦЕНА 1 -->
+        <!-- ================================================= -->
+
+        <section class="scene active" id="scene1">
+
+            <div class="content">
+
+                <h1 class="neon big">
+                    Привет, Яна
+                </h1>
+
+                <h2 class="neon">
+                    С днем рождения тебя!
+                </h2>
+
+                <div class="gallery">
+
+                    <!-- ЗАМЕНИТЬ ФОТО -->
+
+                    <img src="images/photo1.jpg" alt="">
+
+                    <img src="images/photo2.jpg" alt="">
+
+                </div>
+
+                <button class="next-btn">
+                    Далее
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- ================================================= -->
+        <!-- СЦЕНА 2 -->
+        <!-- ================================================= -->
+
+<section class="scene" id="scene2">
+
+    <div class="content">
+
+        <h2 class="neon">
+            Сегодня тебе исполнилось ещё на год больше...!
+        </h2>
+
+        <p class="scene-text">
+            Но для меня важнее совсем другое.
+            Сегодня ещё один день, когда я могу сказать,
+            как сильно люблю тебя и как счастлив,
+            что ты есть в моей жизни.
+        </p>
+
+        <img class="main-photo appear-photo" src="images/photo3.jpg" alt="">
+
+        <p class="scene-text">
+            Я безумно счастлив, что ты у меня есть. Что ты даешь мне возможность дарить тебе счастье.
+            Я вижу в тебе человека, с которым я хочу связать всю свою жизнь,
+            мечтать, быть счастливым и прожить ещё очень много
+            счастливых дней.
+        </p>
+
+        <button class="next-btn">
+            Далее
+        </button>
+
+    </div>
+
+</section>
+
+        <!-- ================================================= -->
+        <!-- СЦЕНА 3 -->
+        <!-- ================================================= -->
+
+        <section class="scene" id="scene3">
+
+    <div class="content">
+
+        <h2 class="neon">
+            Ты пахнешь как...
+        </h2>
+
+        <p class="scene-text">
+            ...самое уютное утро, когда не хочется никуда спешить.
+            Как любимый аромат, который остаётся на одежде и
+            заставляет улыбнуться.
+            Каждый раз, когда я чувствую что-то похожее,
+            я сразу вспоминаю тебя. Все мысли, ведут только к тебе
+        </p>
+
+        <button id="showSmell">
+            Продолжение
+        </button>
+
+        <div class="hidden-gallery">
+
+            <img src="images/photo4.jpg" alt="">
+            <img src="images/photo5.jpg" alt="">
+            <img src="images/photo6.jpg" alt="">
+            <img src="images/photo7.jpg" alt="">
+            <img src="images/photo8.jpg" alt="">
+
+        </div>
+
+        <button class="next-btn">
+            Далее
+        </button>
+
+    </div>
+
+</section>
+        <!-- ================================================= -->
+        <!-- СЦЕНА 4 -->
+        <!-- ================================================= -->
+
+<section class="scene" id="scene4">
+
+    <div class="content">
+
+        <h2 class="neon">
+            Ты ассоциируешься у меня с...
+        </h2>
+
+        <p class="scene-text">
+            Когда я думаю о тебе, в моей голове появляются
+            самые тёплые чувства и образы.
+        </p>
+
+
+        <div class="floating-icons">
+
+            <span class="word-big">Любовь</span>
+
+            <span class="word-medium">Нежность</span>
+
+            <span class="word-small">Уют</span>
+
+            <span class="word-medium">Счастье</span>
+
+            <span class="word-small">Лето</span>
+
+            <span class="word-small">Тепло</span>
+
+            <span class="word-medium">Улыбка</span>
+
+            <span class="word-small">Связь</span>
+
+        </div>
+
+
+        <button class="next-btn">
+            Далее
+        </button>
+
+    </div>
+
+</section>
+
+        <!-- ================================================= -->
+        <!-- СЦЕНА 5 -->
+        <!-- ================================================= -->
+
+<section class="scene" id="scene5">
+
+    <div class="content">
+
+        <h2 class="neon">
+            Я желаю тебе..
+        </h2>
+
+
+        <div class="typing-text" id="happyText">
+
+            <p>
+                Самых крупных успехов, побед и достижений!
+            </p>
+
+            <p>
+                Самых солнечных и счастливых дней!
+            </p>
+
+            <p>
+                Желаю тебе оставаться такой интересной и любознательной личностью.
+            </p>
+
+            <p>
+                Оставайся самой увлекательной, красивой и невероятной девушкой всегда!
+            </p>
+
+            <p>
+                Дари всех людей вокруг своей самой прекрасной улыбочкой!.
+            </p>
+
+        </div>
+
+
+        <button class="next-btn">
+            Далее
+        </button>
+
+    </div>
+
+</section>
+
+        <!-- ================================================= -->
+        <!-- СЦЕНА 6 -->
+        <!-- ================================================= -->
+
+<section class="scene" id="scene6">
+
+    <div class="content">
+
+        <h2 class="neon">
+            Эта музыка напоминает мне о тебе!
+        </h2>
+
+
+        <div class="player">
+
+
+            <div class="track-name" id="trackName">
+                Наша песня
+            </div>
+
+
+            <button id="playBtn">
+                ▶
+            </button>
+
+
+            <div class="progress">
+
+                <div class="progress-fill"></div>
+
+            </div>
+
+
+            <div class="time">
+
+                <span id="currentTime">
+                    00:00
+                </span>
+
+                <span>
+                    /
+                </span>
+
+                <span id="duration">
+                    00:00
+                </span>
+
+            </div>
+
+
+            <!-- ПЛЕЙЛИСТ -->
+
+        <div class="playlist">
+            <div class="playlist-item active" data-src="music/track.mp3">
+                Ты мой любимый фильм - Буерак
+            </div>
+
+            <div class="playlist-item" data-src="music/track2.mp3">
+                По разбитым зеркалам - Электрофорез
+            </div>
+
+            <div class="playlist-item" data-src="music/track3.mp3">
+                Бог - GradenT
+            </div>
+
+            <div class="playlist-item" data-src="music/track4.mp3">
+                oblivion - hozuki, cornwave
+            </div>
+
+            <div class="playlist-item" data-src="music/track5.mp3">
+                HEAVY LOVE - Odetari
+            </div>
+        </div>
+
+
+        </div>
+
+
+        <audio id="audio">
+
+            <source src="music/track.mp3" type="audio/mpeg">
+
+        </audio>
+
+
+        <button class="next-btn">
+            Далее
+        </button>
+
+
+    </div>
+
+</section>
+
+        <!-- ================================================= -->
+        <!-- СЦЕНА 7 -->
+        <!-- ================================================= -->
+
+        <section class="scene" id="scene7">
+
+            <div class="content">
+
+                <h2 class="neon">
+                    Ты значишь для меня все, Яна.
+                </h2>
+
+                <div class="typing-text" id="loveText"></div>
+
+                <button class="next-btn">
+                    Далее
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- ================================================= -->
+        <!-- СЦЕНА 8 -->
+        <!-- ================================================= -->
+
+        <section class="scene" id="scene8">
+
+            <div class="content">
+
+                <h1 class="love-title">
+                    Я люблю тебя, Яна
+                </h1>
+
+                <button class="next-btn">
+                    Далее
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- ================================================= -->
+        <!-- СЦЕНА 9 -->
+        <!-- ================================================= -->
+
+        <section class="scene" id="scene9">
+
+            <div class="content">
+
+                <h2 class="neon">
+                    И помни, моя дорогая, что бы ни случилось, я всегда буду рядом...
+                </h2>
+
+                <p class="placeholder">
+                    Ведь ты важнее и дороже всех богатств этого мира. Ты — самая милая и прекрасная девочка, чей взгляд пленит и сводит с
+                    ума, ведь у тебя самые обворожительные глаза на свете.
+                </p>
+
+                <button class="next-btn">
+                    Далее
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- ================================================= -->
+        <!-- СЦЕНА 10 -->
+        <!-- ================================================= -->
+
+        <section class="scene" id="scene10">
+
+            <div class="content">
+
+<div class="cake">
+
+    <div class="cake-top"></div>
+
+    <div class="cake-middle"></div>
+
+    <div class="cake-bottom"></div>
+
+    <div class="icing"></div>
+
+    <div class="candles">
+
+        <div class="candle">
+            <div class="flame"></div>
+        </div>
+
+        <div class="candle">
+            <div class="flame"></div>
+        </div>
+
+        <div class="candle">
+            <div class="flame"></div>
+        </div>
+
+    </div>
+
+</div>
+
+                <button id="blowBtn">
+
+                    Задуть
+
+                </button>
+
+                <h1 id="finalMessage">
+
+                    С Днём Рождения, Яна!
+
+                </h1>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ===================================================== -->
+    <!-- JS -->
+    <!-- ===================================================== -->
+
+    <script src="js/scenes.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/cake.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>
